@@ -8,7 +8,7 @@
     "dev": "node --watch server.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20.19"
   },
   "dependencies": {
     "cors": "^2.8.5",
@@ -17,7 +17,7 @@
     "express-rate-limit": "^7.4.0",
     "helmet": "^7.1.0",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.6.0",
+    "mongoose": "^9.13.6",
     "multer": "^2.0.0"
   }
 }

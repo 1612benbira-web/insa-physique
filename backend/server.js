@@ -338,7 +338,7 @@ app.put(
       whatsapp: str(b.whatsapp, 20).replace(/\D/g, ''),
       schedule: str(b.schedule, 200),
     };
-    const p = await Profile.findOneAndUpdate({ key: 'main' }, { $set: set }, { upsert: true, new: true });
+    const p = await Profile.findOneAndUpdate({ key: 'main' }, { $set: set }, { upsert: true, returnDocument: 'after' });
     res.json(profileShape(p));
   })
 );
@@ -355,7 +355,7 @@ app.put(
     const old = await Profile.findOneAndUpdate(
       { key: 'main' },
       { $set: { photoId: newId, photoType: kind, photoVersion: Date.now() } },
-      { upsert: true, new: false }
+      { upsert: true, returnDocument: 'before' }
     );
     if (old && old.photoId) await bucket.delete(old.photoId).catch(() => {});
     res.json(profileShape(await Profile.findOne({ key: 'main' })));
@@ -369,7 +369,7 @@ app.delete(
     const old = await Profile.findOneAndUpdate(
       { key: 'main' },
       { $unset: { photoId: '', photoType: '' }, $set: { photoVersion: Date.now() } },
-      { new: false }
+      { returnDocument: 'before' }
     );
     if (old && old.photoId) await bucket.delete(old.photoId).catch(() => {});
     res.json(profileShape(await Profile.findOne({ key: 'main' })));
