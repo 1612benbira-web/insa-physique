@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Insa Diedhiou · Cours de Physique-Chimie · Grand-Yoff, Dakar</title>
+  <meta name="description" content="Cours du soir de Physique-Chimie du collège au lycée à l'école Mor Fall (Grand-Yoff, Dakar). Annales d'examens, exercices et compositions en PDF." />
+  <meta name="theme-color" content="#0b1d3a" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="icons/favicon.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand" aria-label="Accueil">
+      <img src="icons/favicon.png" alt="" width="32" height="32" />
+      <span>Insa Diedhiou <small>Physique-Chimie</small></span>
+    </a>
+    <button id="menuBtn" class="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav" aria-label="Navigation principale">
+      <a href="#/" data-route="home">Accueil</a>
+      <a href="#/ressources" data-route="classe">Cours</a>
+      <a href="#/bfem" data-route="bfem">BFEM</a>
+      <a href="#/bac" data-route="bac">BAC</a>
+      <a href="#/concours" data-route="concours">Concours</a>
+      <a href="#/contact" data-route="contact">Contact</a>
+      <a href="#/admin" data-route="admin" class="nav-admin">Espace prof</a>
+    </nav>
+  </header>
+
+  <div id="offline" class="offline" hidden>Vous êtes hors ligne — certaines données peuvent être anciennes.</div>
+  <main id="app" tabindex="-1"></main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Insa Diedhiou · École Mor Fall, Grand-Yoff, Dakar</p>
+    <button id="installBtn" class="btn btn-ghost" hidden>Installer l'application</button>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
