@@ -1,7 +1,7 @@
 // ⚙️ Configuration du site — à modifier avant le déploiement
 window.APP_CONFIG = {
   // URL de l'API déployée sur Render (sans slash final)
-  API_URL: 'http://localhost:4000',
+    API_URL: ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:4000' : 'https://insa-physique-api.onrender.com',
 
   // Informations du professeur (laisser vide pour masquer un bouton)
   PROF: {
